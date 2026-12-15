@@ -1,7 +1,7 @@
 package com.revenda.veiculos.infra.config;
 
-import com.revenda.veiculos.domain.usecase.*;
 import com.revenda.veiculos.domain.port.out.*;
+import com.revenda.veiculos.domain.usecase.*;
 import com.revenda.veiculos.infra.security.JwtTokenService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -25,8 +25,29 @@ public class HexagonalBeanConfig {
     }
 
     @Bean
-    public EfetivarVendaUseCaseImpl efetivarVendaUseCase(IntencaoCompraRepositoryPort i, VeiculoRepositoryPort v, VendaRepositoryPort vend, HistoricoRepositoryPort h, GatewayPagamentoPort g) {
-        return new EfetivarVendaUseCaseImpl(i, v, vend, h, g);
+    public IniciarPagamentoVendaUseCaseImpl iniciarPagamentoVendaUseCase(IntencaoCompraRepositoryPort i,
+                                                                         VeiculoRepositoryPort v,
+                                                                         PagamentoRepositoryPort p,
+                                                                         HistoricoRepositoryPort h,
+                                                                         GatewayPagamentoPort g) {
+        return new IniciarPagamentoVendaUseCaseImpl(i, v, p, h, g);
+    }
+
+    @Bean
+    public ProcessarWebhookPagamentoUseCaseImpl processarWebhookPagamentoUseCase(PagamentoRepositoryPort p,
+                                                                                 IntencaoCompraRepositoryPort i,
+                                                                                 VeiculoRepositoryPort v,
+                                                                                 VendaRepositoryPort vend,
+                                                                                 HistoricoRepositoryPort h) {
+        return new ProcessarWebhookPagamentoUseCaseImpl(p, i, v, vend, h);
+    }
+
+    @Bean
+    public ExpirarPagamentosPendentesUseCaseImpl expirarPagamentosPendentesUseCase(PagamentoRepositoryPort p,
+                                                                                 IntencaoCompraRepositoryPort i,
+                                                                                 VeiculoRepositoryPort v,
+                                                                                 HistoricoRepositoryPort h) {
+        return new ExpirarPagamentosPendentesUseCaseImpl(p, i, v, h);
     }
 
     @Bean

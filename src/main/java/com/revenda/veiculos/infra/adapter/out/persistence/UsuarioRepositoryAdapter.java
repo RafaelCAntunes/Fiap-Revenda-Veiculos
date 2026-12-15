@@ -18,6 +18,6 @@ public class UsuarioRepositoryAdapter implements UsuarioRepositoryPort {
     @Override
     public Optional<Usuario> buscarPorUsuario(String usuario) {
         return repository.findByUsuario(usuario)
-                .map(e -> new Usuario(e.getId(), e.getUsuario(), e.getSenha(), e    .getPapel()));
+                .map(e -> new Usuario(e.getId(), e.getUsuario(), e.getSenha(), e.getPapel()));
     }
 }

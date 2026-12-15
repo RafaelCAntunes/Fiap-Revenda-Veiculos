@@ -23,6 +23,10 @@ public class Veiculo {
     private LocalDateTime dataCadastro;
     private LocalDateTime dataUltimaAlteracao;
 
+    public boolean estaDisponivel() {
+        return StatusVeiculo.DISPONIVEL.equals(this.status);
+    }
+
     public boolean estaVendido() {
         return StatusVeiculo.VENDIDO.equals(this.status);
     }

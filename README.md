@@ -1,5 +1,13 @@
 #  API de Revenda de Veículos
 
+### Patch notes
+```bash
+- Adicionada uma rota de webhook que simula o retorno de um direcionamento para pagamento externo.
+- Adicionadas classes e tabelas para controle de processos de pagamentos.
+- Adicionado fluxo que cancela processos de venda sem confirmação de pagamento por mais de 48h.
+- Removido fluxo que cancelava intenções de compra não efetivadas com mais de 48h.
+- Scheduller configurado para verificar vencimentos de venda a cada 48h.
+```
 ## ️ Como executar aplicação em sua maquina
 
 A aplicação tem um dockerfile para gerar o jar e um docker-compose para subir o container do backend e do banco de dados, portanto é necessário que você tenha docker na máquina. Tendo instalado basta executar o comando abaixo.
@@ -53,4 +61,4 @@ Como é um produto caro, não tratei a aplicação como um marketplace mas sim c
 Usuário cliente pode visualizar os carros disponiveis e indicar que quer comprar um carro, o vendedor precisa ter o contato com o cliente e confirmar (por exemplo pegar dados do cartão ou gerar o pix, coisa que deixei fora do escopo) antes de efetivar a compra.
 Usuário vendedor cadastra e altera veículos, pode acessar histórico de movimentação, lista de carros vendidos e de intenções de compra.
 
-Existe um endpoint que simula uma confirmação externa de sucesso (ou falha) de pagamento, o que serve de confirmação ou não para finalização do processo (e movimentação do veículo para vendido).
+Existe um endpoint de webhook que aguardo um retorno de uma tentativa de pagamento para finalizar, aguardar ou cancelar a compra. Processos sem confirmação de pagamento por mais de 48h são cancelados.

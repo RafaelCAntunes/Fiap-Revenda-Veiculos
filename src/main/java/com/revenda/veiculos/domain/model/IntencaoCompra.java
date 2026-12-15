@@ -19,8 +19,4 @@ public class IntencaoCompra {
     private String telefoneCliente;
     private LocalDateTime dataIntencao;
     private StatusIntencao status;
-
-    public boolean estaExspirada48Horas(LocalDateTime agora) {
-        return this.dataIntencao.plusHours(48).isBefore(agora);
-    }
 }

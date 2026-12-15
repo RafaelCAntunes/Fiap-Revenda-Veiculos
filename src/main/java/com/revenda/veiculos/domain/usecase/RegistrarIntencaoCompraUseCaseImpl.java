@@ -24,7 +24,7 @@ public class RegistrarIntencaoCompraUseCaseImpl implements RegistrarIntencaoComp
         Veiculo veiculo = veiculoRepository.buscarPorId(veiculoId)
                 .orElseThrow(() -> new IllegalArgumentException("Veículo não encontrado."));
 
-        if (veiculo.estaVendido()) {
+        if (!veiculo.estaDisponivel()) {
             throw new IllegalStateException("Veículo não está mais disponível para venda.");
         }
 

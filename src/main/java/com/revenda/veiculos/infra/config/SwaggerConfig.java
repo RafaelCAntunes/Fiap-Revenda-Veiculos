@@ -18,7 +18,7 @@ public class SwaggerConfig {
                 .components(new Components().addSecuritySchemes("Bearer Authentication", createSecurityScheme()))
                 .info(new Info()
                         .title("Revenda de Veículos")
-                        .version("1.0.0")
+                        .version("2.0.0")
                         .description("API REST para gestão e venda de veículos"));
     }
 

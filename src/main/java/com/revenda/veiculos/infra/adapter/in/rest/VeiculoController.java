@@ -1,11 +1,9 @@
 package com.revenda.veiculos.infra.adapter.in.rest;
 
-import com.revenda.veiculos.domain.model.HistoricoAlteracao;
-import com.revenda.veiculos.domain.model.IntencaoCompra;
-import com.revenda.veiculos.domain.model.Veiculo;
-import com.revenda.veiculos.domain.model.Venda;
+import com.revenda.veiculos.domain.model.*;
 import com.revenda.veiculos.domain.port.in.*;
 import com.revenda.veiculos.domain.port.out.HistoricoRepositoryPort;
+import com.revenda.veiculos.domain.port.out.PagamentoRepositoryPort;
 import com.revenda.veiculos.infra.adapter.in.rest.dto.*;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -23,29 +21,32 @@ public class VeiculoController {
     private final ListarVitrineUseCase listarVitrineUseCase;
     private final ListarVeiculosVendidosUseCase listarVeiculosVendidosUseCase;
     private final RegistrarIntencaoCompraUseCase registrarIntencaoCompraUseCase;
-    private final EfetivarVendaUseCase efetivarVendaUseCase;
+    private final IniciarPagamentoVendaUseCase iniciarPagamentoVendaUseCase;
     private final ListarIntencoesCompraUseCase listarIntencoesCompraUseCase;
     private final ListarVendasUseCase listarVendasUseCase;
     private final HistoricoRepositoryPort historicoRepository;
+    private final PagamentoRepositoryPort pagamentoRepository;
 
     public VeiculoController(CadastrarVeiculoUseCase cadastrarVeiculoUseCase,
                              EditarVeiculoUseCase editarVeiculoUseCase,
                              ListarVitrineUseCase listarVitrineUseCase,
                              ListarVeiculosVendidosUseCase listarVeiculosVendidosUseCase,
                              RegistrarIntencaoCompraUseCase registrarIntencaoCompraUseCase,
-                             EfetivarVendaUseCase efetivarVendaUseCase,
+                             IniciarPagamentoVendaUseCase iniciarPagamentoVendaUseCase,
                              ListarIntencoesCompraUseCase listarIntencoesCompraUseCase,
                              ListarVendasUseCase listarVendasUseCase,
-                             HistoricoRepositoryPort historicoRepository) {
+                             HistoricoRepositoryPort historicoRepository,
+                             PagamentoRepositoryPort pagamentoRepository) {
         this.cadastrarVeiculoUseCase = cadastrarVeiculoUseCase;
         this.editarVeiculoUseCase = editarVeiculoUseCase;
         this.listarVitrineUseCase = listarVitrineUseCase;
         this.listarVeiculosVendidosUseCase = listarVeiculosVendidosUseCase;
         this.registrarIntencaoCompraUseCase = registrarIntencaoCompraUseCase;
-        this.efetivarVendaUseCase = efetivarVendaUseCase;
+        this.iniciarPagamentoVendaUseCase = iniciarPagamentoVendaUseCase;
         this.listarIntencoesCompraUseCase = listarIntencoesCompraUseCase;
         this.listarVendasUseCase = listarVendasUseCase;
         this.historicoRepository = historicoRepository;
+        this.pagamentoRepository = pagamentoRepository;
     }
 
     @PostMapping
@@ -86,9 +87,17 @@ public class VeiculoController {
                 .body(registrarIntencaoCompraUseCase.executar(dto.veiculoId(), dto.cpfCliente(), dto.nomeCliente(), dto.telefoneCliente()));
     }
 
-    @PostMapping("/efetivar-venda")
-    public ResponseEntity<Venda> efetivarVenda(@Valid @RequestBody EfetivarVendaRequestDTO dto) {
-        return ResponseEntity.ok(efetivarVendaUseCase.executar(dto.intencaoCompraId()));
+    @PostMapping("/iniciar-pagamento")
+    public ResponseEntity<Pagamento> iniciarPagamento(@Valid @RequestBody IniciarPagamentoRequestDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(iniciarPagamentoVendaUseCase.executar(dto.intencaoCompraId()));
+    }
+
+    @GetMapping("/pagamentos/{codigoPagamento}")
+    public ResponseEntity<Pagamento> consultarPagamento(@PathVariable String codigoPagamento) {
+        return pagamentoRepository.buscarPorCodigoPagamento(codigoPagamento)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping("/{id}/historico")

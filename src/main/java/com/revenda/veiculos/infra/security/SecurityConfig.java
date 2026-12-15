@@ -25,7 +25,7 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/v1/auth/login", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                .requestMatchers("/api/v1/auth/login", "/api/v1/webhooks/**", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/veiculos/vitrine").hasAnyRole("CLIENTE", "VENDEDOR")
                 .requestMatchers(HttpMethod.POST, "/api/v1/veiculos/intencao-compra").hasRole("CLIENTE")
                 .requestMatchers("/api/v1/veiculos/**").hasRole("VENDEDOR")
