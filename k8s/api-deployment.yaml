@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: revenda-api-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: revenda-api
+  template:
+    metadata:
+      labels:
+        app: revenda-api
+    spec:
+      containers:
+        - name: revenda-api
+          image: revenda-veiculos-api:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: revenda-config
+            - secretRef:
+                name: revenda-secret
+          readinessProbe:
+            httpGet:
+              path: /v3/api-docs
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /v3/api-docs
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 15

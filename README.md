@@ -7,8 +7,11 @@
 - Adicionado fluxo que cancela processos de venda sem confirmação de pagamento por mais de 48h.
 - Removido fluxo que cancelava intenções de compra não efetivadas com mais de 48h.
 - Scheduller configurado para verificar vencimentos de venda a cada 48h.
+- Adicionados manifestos k8s.
 ```
-## ️ Como executar aplicação em sua maquina
+## ️ Como executar aplicação em sua maquina 
+
+### Via Docker Compose
 
 A aplicação tem um dockerfile para gerar o jar e um docker-compose para subir o container do backend e do banco de dados, portanto é necessário que você tenha docker na máquina. Tendo instalado basta executar o comando abaixo.
 
@@ -19,6 +22,31 @@ com o --build ele vai acessar o dockerfile e buildar o jar sem precisar de passo
 
 
 A API vai ficar disponível em `http://localhost:8080` normalmente, porém para validar os endpoints usei o swagger para expor as rotas e documentar os objetos.
+
+### Via k8s
+
+Esse fluxo considera a utilização do kubernetes via docker desktop (com kubeadm), dessa forma o build da imagem via docker já disponibiliza a imagem para o kubectl.
+####
+Primeiramente, crie a imagem da aplicação:
+
+```bash
+docker build -t revenda-veiculos-api:1.0.0 .
+```
+Depois, ainda na raíz execute o comando para aplicar os arquivos yml:
+
+```bash
+kubectl apply -f k8s/
+```
+O arquivo api-service já configura um loadbalancer que o docker desktop gerencia sem necessidade de comandos extras, de forma a permitir o acesso via `http://localhost:8080`.
+```bash
+IMPORTANTE: Se você mudar a versão ou nome da imagem gerada no primeiro passo, é necessário alterar o arquivo api-deployment para refletir essa alteração.
+```
+Para limpar os pods e as configs do k8s após testar, bastar rodar o seguinte comando:
+
+```bash
+kubectl delete -f k8s/
+```
+
 
 ---
 
