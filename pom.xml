@@ -13,7 +13,7 @@
 
     <groupId>com.revenda</groupId>
     <artifactId>revenda-veiculos-api</artifactId>
-    <version>1.0.0</version>
+    <version>2.0.0</version>
     <name>revenda-veiculos-api</name>
     <description>API de Revenda de Veiculos com Arquitetura Hexagonal</description>
 
